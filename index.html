@@ -53,6 +53,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.75;
+      overflow-x: hidden;
     }
 
     .top-notice {
@@ -67,7 +68,7 @@
     .hero {
       background: linear-gradient(135deg, #004723 0%, #006c35 50%, #00a854 100%);
       color: #ffffff;
-      padding: 64px 20px 76px;
+      padding: 52px 20px 72px;
       text-align: center;
     }
 
@@ -84,20 +85,20 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(24px, 4vw, 36px);
+      font-size: clamp(23px, 4vw, 36px);
       font-weight: 800;
       line-height: 1.4;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero p {
       font-size: clamp(15px, 2vw, 18px);
       max-width: 650px;
-      margin: 0 auto 30px;
+      margin: 0 auto 28px;
       color: #f0fdf4;
     }
 
@@ -105,7 +106,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-primary {
@@ -134,19 +135,20 @@
     .hero-subnote {
       font-size: 13px;
       color: #d1fae5;
+      max-width: 480px;
     }
 
     .container {
       max-width: 960px;
-      margin: -36px auto 0;
-      padding: 0 20px 48px;
+      margin: -34px auto 0;
+      padding: 0 18px 48px;
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 32px;
+      gap: 18px;
+      margin-bottom: 28px;
     }
 
     .feature-card {
@@ -154,7 +156,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 26px 22px;
+      padding: 24px 20px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease;
       cursor: pointer;
@@ -175,7 +177,7 @@
       justify-content: center;
       font-weight: 800;
       font-size: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .feature-card h3 {
@@ -185,32 +187,71 @@
     }
 
     .feature-card p {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-muted);
+    }
+
+    /* قسم المواءمة والشفافية قبل الانتقال لصفحة العرض */
+    .bridge-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      text-align: right;
+    }
+
+    .bridge-box h3 {
+      color: var(--primary);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .bridge-box p {
+      font-size: 14.5px;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .bridge-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bridge-tag {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      color: #065f46;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .steps-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 34px 24px;
       box-shadow: var(--shadow-sm);
       text-align: center;
     }
 
     .steps-box h2 {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .steps-list {
       list-style: none;
       max-width: 600px;
-      margin: 0 auto 30px;
+      margin: 0 auto 26px;
       text-align: right;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
     .steps-list li {
@@ -221,7 +262,7 @@
       border: 1px solid #eef2f6;
       padding: 14px 16px;
       border-radius: var(--radius-sm);
-      font-size: 15.5px;
+      font-size: 15px;
     }
 
     .step-num {
@@ -262,6 +303,13 @@
       transform: translateY(-2px);
     }
 
+    .cta-note-bottom {
+      display: block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
     footer {
       background: #0f172a;
       color: #94a3b8;
@@ -282,6 +330,7 @@
       padding: 16px;
       margin-bottom: 18px;
       color: #cbd5e1;
+      line-height: 1.8;
     }
 
     .footer-links {
@@ -348,13 +397,15 @@
     }
 
     @media (max-width: 640px) {
-      .btn-primary, .btn-green { width: 100%; font-size: 16.5px; }
+      .hero { padding: 40px 16px 56px; }
+      .container { margin-top: -24px; padding: 0 14px 36px; }
+      .btn-primary, .btn-green { width: 100%; font-size: 16px; padding: 15px 20px; }
+      .steps-box { padding: 26px 16px; }
     }
   </style>
 
   <!-- =========================================================
        إعدادات Meta Pixel + Conversions API المحدثة
-       ضع رقم البيكسل في PIXEL_CONFIG.pixelId فقط
   ========================================================== -->
   <script>
     const PIXEL_CONFIG = {
@@ -477,22 +528,25 @@
   </script>
 </head>
 <body>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1702891831491250&ev=PageView&noscript=1" alt="" />
+  </noscript>
 
   <div class="top-notice">
-    دليل تعريفي وتجريبي مخصص للمستخدمين في المملكة العربية السعودية • 18+
+    دليل تعريفي وتجريبي مخصص للمستخدمين في المملكة العربية السعودية • للبالغين 18+
   </div>
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="badge">مزايا مخصصة للسعودية • حساب تجريبي مجاني</div>
+      <div class="badge">شروط ومزايا مخصصة للسعودية • حساب تجريبي مجاني</div>
       <h1>اكتشف تجربة التداول الحديثة بأدوات تحليل ذكية وحساب تجريبي مجاني</h1>
-      <p>تعرّف على أساسيات الأسواق المالية، واختبر استراتيجياتك في بيئة محاكاة آمنة قبل اتخاذ أي خطوة فعلية.</p>
+      <p>تعرّف على أساسيات الأسواق المالية، واختبر استراتيجياتك في بيئة محاكاة آمنة قبل الانتقال إلى التداول الفعلي.</p>
       <div class="cta-group">
         <a href="https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START" class="btn-primary cta-affiliate" data-cta="hero_top_cta" data-label="Saudi_Demo_Account">
           <span>افتح حسابك التجريبي الآن</span>
           <span>←</span>
         </a>
-        <span class="hero-subnote">تجربة سريعة عبر المتصفح أو الجوال بدون التزام مسبق</span>
+        <span class="hero-subnote">ينقلك الزر إلى صفحة التسجيل الرسمية لعرض الشروط المتاحة وبدء التجربة مجاناً</span>
       </div>
     </div>
   </header>
@@ -514,8 +568,18 @@
       <article class="feature-card" data-feature="market_flexibility">
         <div class="feature-icon">3</div>
         <h3>مرونة وخيارات متنوعة</h3>
-        <p>وصول سريع إلى مجموعة واسعة من الأصول العالمية وخيارات إيداع وسحب متعددة تناسب المستخدمين في السعودية.</p>
+        <p>وصول سريع إلى مجموعة واسعة من الأصول العالمية وخيارات بدء مرنة تناسب المستخدمين في السعودية.</p>
       </article>
+    </section>
+
+    <section class="bridge-box" aria-label="ملخص شروط المنصة">
+      <h3>ماذا ستجد في صفحة التسجيل الرسمية؟</h3>
+      <p>بعد النقر على زر البدء، ستنتقل إلى صفحة التسجيل الخاصة بالمنصة (باللغة الإنجليزية) حيث يمكنك تفعيل الحساب التجريبي مجاناً أو الاطلاع على شروط الحساب الفعلي المتاحة للمستخدمين في السعودية:</p>
+      <div class="bridge-tags">
+        <span class="bridge-tag">حساب تجريبي مجاني للتدريب</span>
+        <span class="bridge-tag">حد بدء مرن يبدأ من 1$</span>
+        <span class="bridge-tag">مزايا ترحيبية وفق الشروط والأحكام</span>
+      </div>
     </section>
 
     <section class="steps-box">
@@ -523,29 +587,30 @@
       <ul class="steps-list">
         <li>
           <span class="step-num">1</span>
-          <span>انتقل إلى صفحة التسجيل الرسمية وفعّل حسابك مجاناً.</span>
+          <span>انتقل إلى صفحة التسجيل الرسمية وفعّل حسابك مجاناً عبر البريد الإلكتروني.</span>
         </li>
         <li>
           <span class="step-num">2</span>
-          <span>اختر الحساب التجريبي للتعرف على واجهة المنصة وأدوات التحليل.</span>
+          <span>اختر الحساب التجريبي للتعرف على واجهة المنصة وأدوات التحليل الفني.</span>
         </li>
         <li>
           <span class="step-num">3</span>
-          <span>استفد من المزايا والشروط الترحيبية المتاحة للمستخدمين الجدد.</span>
+          <span>اطّلع على المزايا والشروط الترحيبية المتاحة للمستخدمين الجدد عند رغبتك في الترقية.</span>
         </li>
       </ul>
 
       <a href="https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START" class="btn-green cta-affiliate" data-cta="steps_bottom_cta" data-label="Saudi_Official_Platform">
-        <span>الانتقال إلى المنصة الرسمية</span>
+        <span>عرض الشروط وفتح الحساب</span>
         <span>←</span>
       </a>
+      <span class="cta-note-bottom">تُطبق الشروط والأحكام الخاصة بالمنصة • التداول ينطوي على مخاطر مالية</span>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
       <div class="disclaimer">
-        <strong>تنبيه وإخلاء مسؤولية:</strong> التداول في الأسواق المالية ينطوي على درجة عالية من المخاطرة وقد لا يكون مناسباً لجميع المستثمرين. المحتوى المعروض في هذه الصفحة لأغراض تعليمية ومعلوماتية فقط ولا يُعد نصيحة استثمارية أو ضماناً لتحقيق أرباح.
+        <strong>تنبيه وإخلاء مسؤولية عن المخاطر:</strong> التداول في الأسواق المالية والأدوات الاستثمارية ينطوي على درجة عالية من المخاطرة وقد يؤدي إلى خسارة رأس المال، لذا قد لا يكون مناسباً لجميع المستثمرين. المحتوى المعروض في هذه الصفحة لأغراض تعليمية ومعلوماتية فقط ولا يُعد نصيحة استثمارية أو ضماناً لتحقيق أرباح.
       </div>
       <div class="footer-links">
         <button type="button" onclick="openPolicyModal('privacy')">سياسة الخصوصية</button>
