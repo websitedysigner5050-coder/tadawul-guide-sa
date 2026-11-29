@@ -352,38 +352,108 @@
     }
   </style>
 
+  <!-- =========================================================
+       إعدادات Meta Pixel + Conversions API المحدثة
+       ضع رقم البيكسل في PIXEL_CONFIG.pixelId فقط
+  ========================================================== -->
   <script>
     const PIXEL_CONFIG = {
       pixelId: "YOUR_PIXEL_ID",
+      capiEndpoint: "/api/meta-capi",
       currency: "SAR",
       defaultValue: 1.00,
       geoCountry: "SA"
     };
 
     function generateEventId(eventName) {
-      return eventName + "_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
+      const rand = (window.crypto && window.crypto.randomUUID)
+        ? window.crypto.randomUUID().split("-")[0]
+        : Math.random().toString(36).substring(2, 10);
+      return `${eventName}_${Date.now()}_${rand}`;
     }
 
     function getTrackingParams() {
+      const STORAGE_KEY = "gc_sa_tracking_ctx_v1";
       const urlParams = new URLSearchParams(window.location.search);
-      return {
+
+      let stored = {};
+      try {
+        stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        stored = {};
+      }
+
+      const sessionId = stored.session_id || generateEventId("sess");
+      const fbclid = urlParams.get("fbclid") || stored.fbclid || "";
+      const fbc = fbclid
+        ? (stored.fbc || `fb.1.${Date.now()}.${fbclid}`)
+        : (stored.fbc || "");
+
+      const fbpMatch = document.cookie.match(/(^|;\s*)_fbp=([^;]*)/);
+      const fbp = fbpMatch ? fbpMatch[2] : (stored.fbp || "");
+
+      const context = {
+        session_id: sessionId,
         geo_country: PIXEL_CONFIG.geoCountry,
-        utm_source: urlParams.get("utm_source") || "direct",
-        utm_medium: urlParams.get("utm_medium") || "none",
-        utm_campaign: urlParams.get("utm_campaign") || "none",
-        utm_content: urlParams.get("utm_content") || "none",
-        subid: urlParams.get("subid") || "none",
-        fbclid: urlParams.get("fbclid") || ""
+        utm_source: urlParams.get("utm_source") || stored.utm_source || "direct",
+        utm_medium: urlParams.get("utm_medium") || stored.utm_medium || "none",
+        utm_campaign: urlParams.get("utm_campaign") || stored.utm_campaign || "none",
+        utm_content: urlParams.get("utm_content") || stored.utm_content || "none",
+        subid: urlParams.get("subid") || stored.subid || "none",
+        fbclid: fbclid,
+        fbc: fbc,
+        fbp: fbp
       };
+
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(context));
+      } catch (e) {}
+
+      return context;
+    }
+
+    function dispatchToCAPI(eventName, eventId, payload, isCustom) {
+      if (!PIXEL_CONFIG.capiEndpoint || !PIXEL_CONFIG.pixelId || PIXEL_CONFIG.pixelId === "YOUR_PIXEL_ID") {
+        return;
+      }
+
+      const body = JSON.stringify({
+        pixel_id: PIXEL_CONFIG.pixelId,
+        event_name: eventName,
+        event_id: eventId,
+        event_time: Math.floor(Date.now() / 1000),
+        is_custom: Boolean(isCustom),
+        event_source_url: window.location.href,
+        user_agent: navigator.userAgent,
+        custom_data: payload
+      });
+
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(PIXEL_CONFIG.capiEndpoint, new Blob([body], { type: "application/json" }));
+      } else {
+        fetch(PIXEL_CONFIG.capiEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: body,
+          keepalive: true
+        }).catch(() => {});
+      }
     }
 
     function trackEvent(eventName, customData, isCustom) {
-      if (typeof window.fbq !== "function" || !PIXEL_CONFIG.pixelId || PIXEL_CONFIG.pixelId === "YOUR_PIXEL_ID") {
-        return;
-      }
       const eventId = generateEventId(eventName);
-      const payload = Object.assign({}, getTrackingParams(), customData || {});
-      window.fbq(isCustom ? "trackCustom" : "track", eventName, payload, { eventID: eventId });
+      const payload = Object.assign({}, getTrackingParams(), customData || {}, {
+        page_path: window.location.pathname,
+        page_title: document.title,
+        timestamp_iso: new Date().toISOString()
+      });
+
+      if (typeof window.fbq === "function" && PIXEL_CONFIG.pixelId && PIXEL_CONFIG.pixelId !== "YOUR_PIXEL_ID") {
+        window.fbq(isCustom ? "trackCustom" : "track", eventName, payload, { eventID: eventId });
+      }
+
+      dispatchToCAPI(eventName, eventId, payload, Boolean(isCustom));
+      return eventId;
     }
 
     !function(f,b,e,v,n,t,s)
@@ -497,8 +567,17 @@
     const BASE_AFFILIATE_URL = "https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START";
 
     function buildAffiliateUrl() {
+      const ctx = getTrackingParams();
       try {
         const url = new URL(BASE_AFFILIATE_URL);
+        const forwardKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "subid", "fbclid", "session_id", "geo_country"];
+
+        forwardKeys.forEach((key) => {
+          if (ctx[key] && ctx[key] !== "none" && ctx[key] !== "direct" && !url.searchParams.has(key)) {
+            url.searchParams.set(key, ctx[key]);
+          }
+        });
+
         const currentParams = new URLSearchParams(window.location.search);
         currentParams.forEach((val, key) => {
           if (!url.searchParams.has(key)) {
@@ -571,6 +650,12 @@
             trackEvent("EngagedTime", { seconds_engaged: sec }, true);
           }
         }, sec * 1000);
+      });
+
+      window.addEventListener("pagehide", function () {
+        trackEvent("PageExit", {
+          time_on_page_sec: Math.round(performance.now() / 1000)
+        }, true);
       });
     });
 
