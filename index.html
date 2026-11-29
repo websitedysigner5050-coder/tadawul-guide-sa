@@ -373,4 +373,232 @@
         utm_campaign: urlParams.get("utm_campaign") || "none",
         utm_content: urlParams.get("utm_content") || "none",
         subid: urlParams.get("subid") || "none",
-        fbclid: urlParams.get
+        fbclid: urlParams.get("fbclid") || ""
+      };
+    }
+
+    function trackEvent(eventName, customData, isCustom) {
+      if (typeof window.fbq !== "function" || !PIXEL_CONFIG.pixelId || PIXEL_CONFIG.pixelId === "YOUR_PIXEL_ID") {
+        return;
+      }
+      const eventId = generateEventId(eventName);
+      const payload = Object.assign({}, getTrackingParams(), customData || {});
+      window.fbq(isCustom ? "trackCustom" : "track", eventName, payload, { eventID: eventId });
+    }
+
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    if (PIXEL_CONFIG.pixelId && PIXEL_CONFIG.pixelId !== "YOUR_PIXEL_ID") {
+      window.fbq("init", PIXEL_CONFIG.pixelId, { country: "sa" });
+      trackEvent("PageView", { content_name: "Saudi Trading Pre-Lander" }, false);
+      trackEvent("ViewContent", {
+        content_name: "Saudi Demo Trading Guide",
+        currency: PIXEL_CONFIG.currency,
+        value: PIXEL_CONFIG.defaultValue
+      }, false);
+    }
+  </script>
+</head>
+<body>
+
+  <div class="top-notice">
+    دليل تعريفي وتجريبي مخصص للمستخدمين في المملكة العربية السعودية • 18+
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">مزايا مخصصة للسعودية • حساب تجريبي مجاني</div>
+      <h1>اكتشف تجربة التداول الحديثة بأدوات تحليل ذكية وحساب تجريبي مجاني</h1>
+      <p>تعرّف على أساسيات الأسواق المالية، واختبر استراتيجياتك في بيئة محاكاة آمنة قبل اتخاذ أي خطوة فعلية.</p>
+      <div class="cta-group">
+        <a href="https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START" class="btn-primary cta-affiliate" data-cta="hero_top_cta" data-label="Saudi_Demo_Account">
+          <span>افتح حسابك التجريبي الآن</span>
+          <span>←</span>
+        </a>
+        <span class="hero-subnote">تجربة سريعة عبر المتصفح أو الجوال بدون التزام مسبق</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="features-grid">
+      <article class="feature-card" data-feature="demo_account">
+        <div class="feature-icon">1</div>
+        <h3>حساب تجريبي للتدريب</h3>
+        <p>ابدأ برصيد افتراضي مجاني لتعلّم قراءة الرسوم البيانية وتجربة الأدوات دون أي مخاطرة مالية.</p>
+      </article>
+
+      <article class="feature-card" data-feature="mobile_experience">
+        <div class="feature-icon">2</div>
+        <h3>واجهة سريعة للجوال</h3>
+        <p>منصة متكاملة تعمل بسلاسة عبر الهاتف أو المتصفح مع مؤشرات فنية جاهزة وسهلة الاستخدام.</p>
+      </article>
+
+      <article class="feature-card" data-feature="market_flexibility">
+        <div class="feature-icon">3</div>
+        <h3>مرونة وخيارات متنوعة</h3>
+        <p>وصول سريع إلى مجموعة واسعة من الأصول العالمية وخيارات إيداع وسحب متعددة تناسب المستخدمين في السعودية.</p>
+      </article>
+    </section>
+
+    <section class="steps-box">
+      <h2>كيف تبدأ في أقل من دقيقتين؟</h2>
+      <ul class="steps-list">
+        <li>
+          <span class="step-num">1</span>
+          <span>انتقل إلى صفحة التسجيل الرسمية وفعّل حسابك مجاناً.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>اختر الحساب التجريبي للتعرف على واجهة المنصة وأدوات التحليل.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>استفد من المزايا والشروط الترحيبية المتاحة للمستخدمين الجدد.</span>
+        </li>
+      </ul>
+
+      <a href="https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START" class="btn-green cta-affiliate" data-cta="steps_bottom_cta" data-label="Saudi_Official_Platform">
+        <span>الانتقال إلى المنصة الرسمية</span>
+        <span>←</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="disclaimer">
+        <strong>تنبيه وإخلاء مسؤولية:</strong> التداول في الأسواق المالية ينطوي على درجة عالية من المخاطرة وقد لا يكون مناسباً لجميع المستثمرين. المحتوى المعروض في هذه الصفحة لأغراض تعليمية ومعلوماتية فقط ولا يُعد نصيحة استثمارية أو ضماناً لتحقيق أرباح.
+      </div>
+      <div class="footer-links">
+        <button type="button" onclick="openPolicyModal('privacy')">سياسة الخصوصية</button>
+        <span>•</span>
+        <button type="button" onclick="openPolicyModal('terms')">شروط الاستخدام</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="policyModal" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <h3 id="policyTitle"></h3>
+      <p id="policyText"></p>
+      <button type="button" class="modal-close-btn" onclick="closePolicyModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const BASE_AFFILIATE_URL = "https://v4.lands-po.com/en/land/009-QT-11?utm_campaign=877670&utm_source=affiliate&utm_medium=sr&a=I117xiHJj55fyz&al=1817191&ac=smart-link&cid=996119&code=50START";
+
+    function buildAffiliateUrl() {
+      try {
+        const url = new URL(BASE_AFFILIATE_URL);
+        const currentParams = new URLSearchParams(window.location.search);
+        currentParams.forEach((val, key) => {
+          if (!url.searchParams.has(key)) {
+            url.searchParams.set(key, val);
+          }
+        });
+        return url.toString();
+      } catch (err) {
+        return BASE_AFFILIATE_URL;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const targetUrl = buildAffiliateUrl();
+
+      document.querySelectorAll(".cta-affiliate").forEach((btn) => {
+        btn.setAttribute("href", targetUrl);
+        btn.addEventListener("click", function (e) {
+          const ctaId = btn.getAttribute("data-cta") || "cta_button";
+          const label = btn.getAttribute("data-label") || "Saudi_Offer";
+
+          trackEvent("Lead", {
+            content_name: label,
+            cta_location: ctaId,
+            currency: PIXEL_CONFIG.currency,
+            value: PIXEL_CONFIG.defaultValue
+          }, false);
+
+          trackEvent("InitiateCheckout", {
+            content_name: label,
+            cta_location: ctaId,
+            currency: PIXEL_CONFIG.currency,
+            value: PIXEL_CONFIG.defaultValue
+          }, false);
+
+          if (targetUrl && targetUrl !== "#") {
+            e.preventDefault();
+            setTimeout(function () {
+              window.location.href = targetUrl;
+            }, 180);
+          }
+        });
+      });
+
+      document.querySelectorAll(".feature-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          trackEvent("FeatureCardClick", {
+            feature_key: card.getAttribute("data-feature")
+          }, true);
+        });
+      });
+
+      const triggeredDepths = new Set();
+      window.addEventListener("scroll", function () {
+        const docEl = document.documentElement;
+        const scrollable = docEl.scrollHeight - docEl.clientHeight;
+        if (scrollable <= 0) return;
+        const percent = Math.round(((window.scrollY || docEl.scrollTop) / scrollable) * 100);
+        [25, 50, 75, 100].forEach((m) => {
+          if (percent >= m && !triggeredDepths.has(m)) {
+            triggeredDepths.add(m);
+            trackEvent("ScrollDepth", { scroll_percent: m }, true);
+          }
+        });
+      }, { passive: true });
+
+      [15, 30, 60].forEach((sec) => {
+        setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            trackEvent("EngagedTime", { seconds_engaged: sec }, true);
+          }
+        }, sec * 1000);
+      });
+    });
+
+    function openPolicyModal(type) {
+      const modal = document.getElementById("policyModal");
+      const title = document.getElementById("policyTitle");
+      const text = document.getElementById("policyText");
+      trackEvent("PolicyModalOpen", { policy_type: type }, true);
+
+      if (type === "privacy") {
+        title.textContent = "سياسة الخصوصية";
+        text.textContent = "نحن نحترم خصوصية زوارنا ونلتزم بحماية بيانات التصفح. قد نستخدم ملفات تعريف الارتباط وأدوات قياس الأداء لتحسين تجربة المستخدم وقياس فعالية الحملات الإعلانية دون مشاركة بياناتك الشخصية مع أطراف غير مصرح لها.";
+      } else {
+        title.textContent = "شروط الاستخدام";
+        text.textContent = "المحتوى المقدم عبر هذه الصفحة مخصص للأغراض المعلوماتية والتعليمية فقط، وهو موجه للبالغين ممن تجاوزوا السن القانوني (18 عاماً فأكثر). التداول في الأدوات المالية ينطوي على مخاطر، ويتحمل المستخدم وحده مسؤولية قراراته المالية.";
+      }
+      modal.classList.add("is-open");
+    }
+
+    function closePolicyModal() {
+      document.getElementById("policyModal").classList.remove("is-open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === "policyModal") {
+        closePolicyModal();
+      }
+    }
+  </script>
+</body>
+</html>
